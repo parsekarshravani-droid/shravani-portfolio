@@ -3,17 +3,17 @@ const CONFIG={
  email:"parsekarshravani@gmail.com",          // TODO: replace with your real email
  github:"https://github.com/parsekarshravani-droid",                // e.g. "https://github.com/parsekarshravani-droid"
  linkedin:"https://www.linkedin.com/in/parsekarshravani/",         // e.g. "https://www.linkedin.com/in/parsekarshravani/"
- facts:[["4","featured projects"],["6","skill areas"],["2025–26","Joint Secretary"]],
+ facts:[["7","featured projects"],["6","skill areas"],["2025–26","Joint Secretary"]],
  timeline:[
   ["Foundations","Programming in Python, Java and C++, and the fundamentals of computer engineering."],
   ["Web development","Frontend with HTML, CSS, JavaScript and React; backend with Flask, Spring Boot and Express."],
   ["AI & machine learning","Exploring NLP and computer vision with scikit-learn and face-api.js."],
   ["Now","Combining all of it into full-stack projects that solve real problems."]],
  skills:{
-  "Programming":["Python","Java","C++"],"Frontend":["HTML","CSS","JavaScript","React"],"Backend":["Flask","Spring Boot","Node.js & Express"],
+  "Programming":["Python","Java","C++"],"Frontend":["HTML","CSS","JavaScript","React","Tailwind CSS"],"Backend":["Flask","Spring Boot","Node.js & Express"],
   "Databases":["MySQL","PostgreSQL","Supabase","MongoDB"],"AI / ML":["scikit-learn","NLP","Computer vision","TF-IDF",
   "Logistic Regression",
-  "Kaggle Dataset (ISOT)"],"Tools":["Git","GitHub","VS Code","Node.js","npm","Netlify","Render"]},
+  "Kaggle Dataset (ISOT)"],"Tools":["Git","GitHub","VS Code","Node.js","npm","Netlify","Cloudinary","Render"]},
  projects:[ // Leave live/source empty until you have real links; buttons show as unavailable.
   {key:"A",title:"SpendWise AI",sub:"Personal expense analyzer",
    desc:"A finance dashboard that helps users manage expenses, analyze spending patterns, track budgets, and explore AI-powered financial insights.",
@@ -26,12 +26,24 @@ const CONFIG={
    tech:["Python","Flask","scikit-learn","TF-IDF","React.js","Vite","Kaggle Fake and Real News Dataset (ISOT)"],live:"https://fake-news-detectorz.netlify.app/",source:"https://github.com/parsekarshravani-droid/fake-news-detector",dataset: "https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset"},
   {key:"D",title:"Campus Cart",sub:"A Smart Marketplace Built for College Students",
    desc:"A full-stack, college-exclusive marketplace where students buy and sell textbooks, laptops, bicycles and hostel essentials. Includes search and filters, wishlists, private buyer–seller messaging, a seller dashboard and an admin moderation console.",
-   tech:["React","Vite","Node.js","Express","MongoDB","JWT Auth","REST API"],live:"https://campus-cartz.netlify.app/",source:"https://github.com/parsekarshravani-droid/campus-cart"}]
+   tech:["React","Vite","Node.js","Express","MongoDB","JWT Auth","Cloudinary","REST API"],live:"https://campus-cartz.netlify.app/",source:"https://github.com/parsekarshravani-droid/campus-cart"},
+  {key:"E",title:"BlogSphere",sub:"Full-stack blogging platform",
+   desc:"An editorial blogging platform where writers register, draft and publish articles in a rich text editor, then discuss them through threaded comments. Includes likes, bookmarks, search and category filters, author dashboards and a light/dark theme.",
+   tech:["React","Vite","Tailwind CSS","Tiptap","Node.js","Express","MongoDB","JWT Auth","Cloudinary"],live:"https://blogspherez.netlify.app/",source:"https://github.com/parsekarshravani-droid/BlogSphere"},
+  {key:"F",title:"TaskFlow",sub:"Task management workspace",
+   desc:"A task workspace with list, drag-and-drop Kanban and calendar views, plus live productivity analytics, colour-coded categories and in-app reminders. Each user's data is isolated and sessions use secure HTTP-only cookies.",
+   tech:["React","Vite","Node.js","Express","MongoDB","JWT Auth","Recharts","dnd-kit"],live:"https://taskflow-shravani.onrender.com/",source:"https://github.com/parsekarshravani-droid/TaskFlow"},
+  {key:"G",title:"Phone Charms",sub:"Landing page for an invented product",
+   desc:"A playful one-page site selling an imaginary product: tiny hand-drawn charms that clip onto your phone. Visitors build their own set from 16 SVG charms and watch a live price calculator update. No frameworks, no build step.",
+   tech:["HTML","CSS","JavaScript","SVG"],live:"https://phone-charms-shravani.netlify.app/",source:"https://github.com/parsekarshravani-droid/PhoneCharms"}]
 };
 /* ================================== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mock={
+ E:`<div class="mockup mE"><div class="bs-page"><small>FEATURED STORY</small><b>The quiet craft of good typography</b><i></i><i style="width:78%"></i><div class="bs-row"><span>♥ 128</span><span>💬 14</span></div></div></div>`,
+ F:`<div class="mockup mF"><div class="tf-cols"><div><small>To Do</small><i style="--c:#e8806c"></i><i style="--c:#e3a92f"></i></div><div><small>In Progress</small><i style="--c:#8a93e0"></i></div><div><small>Done</small><i style="--c:#5fbf7a"></i><i style="--c:#8a93e0"></i></div></div></div>`,
+ G:`<div class="mockup mG"><div class="pc-loop"></div><div class="pc-charms"><i style="background:#e8806c"></i><i style="background:#e3a92f"></i><i style="background:#8a93e0"></i><i style="background:#5fbf7a"></i></div><div class="pc-phone"><b>Tiny charms.</b><span>Big personality.</span></div></div>`,
  D:`<div class="mockup mD"><div class="mk-top"><b>Campus Cart</b><span>Buy smart. Sell easy.</span></div><div class="mk-grid"><div><i></i><span>Calculator</span><b>₹650</b></div><div><i></i><span>Textbook</span><b>₹250</b></div><div><i></i><span>Bicycle</span><b>₹2,500</b></div></div></div>`,
  A:`<div class="mockup mA"><div class="kpi">₹ 24,380<small>spent this month</small></div><div class="donut"></div><div class="bars"><i style="height:45%"></i><i style="height:70%"></i><i style="height:38%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:76%"></i></div></div>`,
  B:`<div class="mockup mB"><div class="face"><div class="eyes"><i></i><i></i></div></div><div class="ear"><i></i></div></div>`,
