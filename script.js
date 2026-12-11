@@ -7,13 +7,25 @@ const CONFIG={
  timeline:[
   ["Foundations","Programming in Python, Java and C++, and the fundamentals of computer engineering."],
   ["Web development","Frontend with HTML, CSS, JavaScript and React; backend with Flask, Spring Boot and Express."],
-  ["AI & machine learning","Exploring NLP and computer vision with scikit-learn and face-api.js."],
+  ["AI & machine learning","Exploring NLP, computer vision and agentic AI with scikit-learn, face-api.js and Google ADK."],
   ["Now","Combining all of it into full-stack projects that solve real problems."]],
  skills:{
   "Programming":["Python","Java","C++"],"Frontend":["HTML","CSS","JavaScript","React","Tailwind CSS"],"Backend":["Flask","Spring Boot","Node.js & Express"],
-  "Databases":["MySQL","PostgreSQL","Supabase","MongoDB"],"AI / ML":["scikit-learn","NLP","Computer vision","TF-IDF",
+  "Databases":["MySQL","PostgreSQL","Supabase","MongoDB"],"AI / ML":["scikit-learn","NLP","Computer vision","TF-IDF","Agentic AI (Google ADK)","Gemini",
   "Logistic Regression",
-  "Kaggle Dataset (ISOT)"],"Tools":["Git","GitHub","VS Code","Node.js","npm","Netlify","Cloudinary","Render"]},
+  "Kaggle Dataset (ISOT)"],"Tools":["Figma","Git","GitHub","VS Code","Node.js","npm","Netlify","Cloudinary","Render"]},
+ experience:[ // docs: [label, url]. Empty url = button hidden until you add the link.
+  {org:"Ascent Labs",role:"Web Development & Designing Intern",date:"Nov 2026",
+   docs:[["Offer letter","https://drive.google.com/file/d/1RpL9Xvv0ziZpCUfq49LkCWCW7dOEBO06/view?usp=sharing"],["Certificate","https://drive.google.com/file/d/1M42wcRqZ8J37-c7EFwl3zrYnuiMj_3W3/view?usp=sharing"]]},
+  {org:"Thiranex",role:"Full Stack Development Intern",date:"Nov 2026",
+   docs:[["Offer letter","https://drive.google.com/file/d/1P2HTaQ5znunRdOWVFjMfQlsaWHM5nO0R/view?usp=sharing"],["Certificate","https://drive.google.com/file/d/1vtO4y8VJX0bb3m3Dz-61eL0gfGGhCgjD/view?usp=sharing"],["Letter of recommendation","https://drive.google.com/file/d/1pUxPvYty3wHxEVOCTeJatgzUK5cZsb4c/view?usp=sharing"]]}],
+ certs:[
+  {title:"Complete Figma Course: Web & Mobile Projects from Scratch",tag:"Design",
+   course:"https://www.udemy.com/course/figma-practical-design/",cert:"https://www.udemy.com/certificate/UC-cc428fd3-5846-4cc0-82af-4cfe9b08fba5/"},
+  {title:"Java Bootcamp: Learn Java with 100+ Java Projects",tag:"Programming",
+   course:"https://www.udemy.com/course/the-complete-java-development-bootcamp/",cert:"https://www.udemy.com/certificate/UC-692d9f1e-d25d-424d-b082-e0be4d089b49/"},
+  {title:"AI-Agents: Automation & Business with LangChain & LLM Apps",tag:"AI",
+   course:"https://www.udemy.com/course/ai-agents-automation-business-with-langchain-llm-apps/",cert:"https://www.udemy.com/certificate/UC-71077aee-eb32-4a3b-84a5-d30861acd412/"}],
  projects:[ // Leave live/source empty until you have real links; buttons show as unavailable.
   {key:"A",title:"SpendWise AI",sub:"Personal expense analyzer",
    desc:"A finance dashboard that helps users manage expenses, analyze spending patterns, track budgets, and explore AI-powered financial insights.",
@@ -33,17 +45,17 @@ const CONFIG={
   {key:"F",title:"TaskFlow",sub:"Task management workspace",
    desc:"A task workspace with list, drag-and-drop Kanban and calendar views, plus live productivity analytics, colour-coded categories and in-app reminders. Each user's data is isolated and sessions use secure HTTP-only cookies.",
    tech:["React","Vite","Node.js","Express","MongoDB","JWT Auth","Recharts","dnd-kit"],live:"https://taskflow-shravani.onrender.com/",source:"https://github.com/parsekarshravani-droid/TaskFlow"},
-  {key:"G",title:"Phone Charms",sub:"Landing page for an invented product",
-   desc:"A playful one-page site selling an imaginary product: tiny hand-drawn charms that clip onto your phone. Visitors build their own set from 16 SVG charms and watch a live price calculator update. No frameworks, no build step.",
-   tech:["HTML","CSS","JavaScript","SVG"],live:"https://phone-charms-shravani.netlify.app/",source:"https://github.com/parsekarshravani-droid/PhoneCharms"}]
+  {key:"H",title:"CareerPilot AI",sub:"AI career & placement assistant",
+   desc:"A multi-agent career platform for students and early-career job seekers. It analyses resumes, matches them to job descriptions with explainable scores, builds weekly skill-gap roadmaps, runs scored mock interviews and tracks applications on a Kanban board. The AI writes the language; deterministic Python decides every score.",
+   tech:["Python","Flask","Google ADK","Gemini","PostgreSQL","React","Vite","Tailwind CSS","Pydantic"],live:"https://careerpilotz-ai.netlify.app/",source:"https://github.com/parsekarshravani-droid/CareerPilot-AI"}]
 };
 /* ================================== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mock={
+ H:`<div class="mockup mH"><div class="cp-ring"><b>86%</b></div><div class="cp-bars"><span>Skill match</span><i style="--w:86%"></i><span>Role fit</span><i style="--w:72%"></i><span>Resume score</span><i style="--w:91%"></i></div></div>`,
  E:`<div class="mockup mE"><div class="bs-page"><small>FEATURED STORY</small><b>The quiet craft of good typography</b><i></i><i style="width:78%"></i><div class="bs-row"><span>♥ 128</span><span>💬 14</span></div></div></div>`,
  F:`<div class="mockup mF"><div class="tf-cols"><div><small>To Do</small><i style="--c:#e8806c"></i><i style="--c:#e3a92f"></i></div><div><small>In Progress</small><i style="--c:#8a93e0"></i></div><div><small>Done</small><i style="--c:#5fbf7a"></i><i style="--c:#8a93e0"></i></div></div></div>`,
- G:`<div class="mockup mG"><div class="pc-loop"></div><div class="pc-charms"><i style="background:#e8806c"></i><i style="background:#e3a92f"></i><i style="background:#8a93e0"></i><i style="background:#5fbf7a"></i></div><div class="pc-phone"><b>Tiny charms.</b><span>Big personality.</span></div></div>`,
  D:`<div class="mockup mD"><div class="mk-top"><b>Campus Cart</b><span>Buy smart. Sell easy.</span></div><div class="mk-grid"><div><i></i><span>Calculator</span><b>₹650</b></div><div><i></i><span>Textbook</span><b>₹250</b></div><div><i></i><span>Bicycle</span><b>₹2,500</b></div></div></div>`,
  A:`<div class="mockup mA"><div class="kpi">₹ 24,380<small>spent this month</small></div><div class="donut"></div><div class="bars"><i style="height:45%"></i><i style="height:70%"></i><i style="height:38%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:76%"></i></div></div>`,
  B:`<div class="mockup mB"><div class="face"><div class="eyes"><i></i><i></i></div></div><div class="ear"><i></i></div></div>`,
@@ -60,6 +72,9 @@ const acts = p => `
 $('#projects').innerHTML=CONFIG.projects.map((p,i)=>`<article class="proj rv">
  <button class="shot" data-i="${i}" aria-label="Open details for ${p.title}">${mock[p.key].replace('class="mockup','style="position:absolute;inset:0" class="mockup')}</button>
  <div><h3>${p.title}</h3><p class="sub">${p.sub}</p><p>${p.desc}</p><ul class="tags">${p.tech.map(t=>`<li>${t}</li>`).join("")}</ul>${acts(p)}</div></article>`).join("");
+const doc=(href,t,cls="")=>href?link(href,t,cls):"";
+$('#xp').innerHTML=CONFIG.experience.map(x=>`<article class="xcard rv"><time>${x.date}</time><h3>${x.org}</h3><p class="role">${x.role}</p><div class="acts">${x.docs.map(([t,h],i)=>doc(h,t,i?"ghost":"")).join("")}</div></article>`).join("");
+$('#cert').innerHTML=CONFIG.certs.map(c=>`<article class="ccard rv"><small>${c.tag} · Udemy</small><h3>${c.title}</h3><div class="acts">${link(c.cert,"View certificate")}${link(c.course,"View course","ghost")}</div></article>`).join("");
 const dlg=$('#dlg');
 $('#projects').addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b)return;const p=CONFIG.projects[b.dataset.i];
  $('#dbody').innerHTML=`<h3 id="dt">${p.title}</h3><p>${p.desc}</p><ul class="tags">${p.tech.map(t=>`<li>${t}</li>`).join("")}</ul>${acts(p)}`;dlg.showModal();});
